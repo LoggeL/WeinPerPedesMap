@@ -20,6 +20,7 @@
   --color-gray-100: #f3f4f6;
   --color-gray-200: #e5e7eb;
   --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
   --color-gray-500: #6b7280;
   --color-gray-700: #374151;
   --color-gray-900: #111827;
@@ -250,9 +251,9 @@ body {
   top: var(--space-2);
   left: 50%;
   transform: translateX(-50%);
-  width: 36px;
-  height: 4px;
-  background: var(--color-gray-300);
+  width: 40px;
+  height: 5px;
+  background: var(--color-gray-400);
   border-radius: var(--border-radius-full);
 }
 
@@ -261,8 +262,8 @@ body {
   height: 32px;
   border: none;
   border-radius: var(--border-radius-full);
-  background: var(--color-gray-100);
-  color: var(--color-gray-500);
+  background: var(--color-gray-200);
+  color: var(--color-gray-700);
   font-size: var(--font-size-sm);
   cursor: pointer;
   display: flex;
@@ -273,7 +274,7 @@ body {
 }
 
 .panel-toggle:hover {
-  background: var(--color-gray-200);
+  background: var(--color-gray-300);
 }
 
 .panel-title {
@@ -292,8 +293,8 @@ body {
   height: 32px;
   border: none;
   border-radius: var(--border-radius-full);
-  background: transparent;
-  color: var(--color-gray-500);
+  background: var(--color-gray-100);
+  color: var(--color-gray-700);
   font-size: var(--font-size-xl);
   cursor: pointer;
   display: flex;
@@ -304,7 +305,7 @@ body {
 }
 
 .panel-close:hover {
-  background: var(--color-gray-100);
+  background: var(--color-gray-200);
   color: var(--color-primary);
 }
 
@@ -393,7 +394,7 @@ body {
 
 .offering-description {
   font-size: var(--font-size-xs);
-  color: var(--color-gray-500);
+  color: var(--color-gray-700);
   margin: 0;
   line-height: 1.4;
 }
@@ -628,31 +629,3 @@ body {
   }
 }
 
-/* ============================================
-   Dark Mode (Optional - respects system)
-   ============================================ */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-white: #1f2937;
-    --color-gray-50: #111827;
-    --color-gray-100: #1f2937;
-    --color-gray-200: #374151;
-    --color-gray-300: #4b5563;
-    --color-gray-500: #9ca3af;
-    --color-gray-700: #d1d5db;
-    --color-gray-900: #f9fafb;
-  }
-
-  .leaflet-control-zoom a {
-    background: var(--color-gray-100) !important;
-  }
-
-  .leaflet-tooltip {
-    background: var(--color-gray-100) !important;
-  }
-
-  .leaflet-control-attribution {
-    background: rgba(31, 41, 55, 0.9) !important;
-    color: var(--color-gray-500) !important;
-  }
-}
