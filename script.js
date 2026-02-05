@@ -18,19 +18,12 @@
       fitBoundsPadding: [50, 50]
     },
     path: {
-      color: '#8e0000',
-      weight: 5,
-      opacity: 0.7,
-      dashArray: '10, 10',
-      lineJoin: 'round'
-    },
-    marker: {
-      iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
-      shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-      iconSize: [25, 41],
-      iconAnchor: [12, 41],
-      popupAnchor: [1, -34],
-      shadowSize: [41, 41]
+      color: '#722F37',
+      weight: 4,
+      opacity: 0.65,
+      dashArray: '8, 12',
+      lineJoin: 'round',
+      lineCap: 'round'
     },
     geolocation: {
       enableHighAccuracy: true,
@@ -64,7 +57,10 @@
     panelContent: null,
     toggleBtn: null,
     closeBtn: null,
-    locateBtn: null
+    locateBtn: null,
+    aboutBtn: null,
+    aboutModal: null,
+    modalClose: null
   };
 
   // ============================================
@@ -93,15 +89,27 @@
     });
   }
 
+  function createStationIcon(stationId) {
+    return L.divIcon({
+      className: 'station-marker-icon',
+      html: `<div class="station-marker">
+        <div class="station-marker-pin"><i class="fas fa-wine-glass-alt"></i></div>
+        <div class="station-marker-number">${stationId}</div>
+      </div>`,
+      iconSize: [32, 48],
+      iconAnchor: [16, 42],
+      popupAnchor: [0, -42]
+    });
+  }
+
   function addStationMarkers() {
     if (!stations?.length) return;
 
-    const icon = L.icon(CONFIG.marker);
-
     stations.forEach(station => {
+      const icon = createStationIcon(station.id);
       const marker = L.marker([station.lat, station.lng], { icon })
         .addTo(state.map)
-        .bindTooltip(station.name, { direction: 'top', offset: [0, -35] });
+        .bindTooltip(station.name, { direction: 'top', offset: [0, -45] });
 
       marker.on('click', () => showStation(station));
       state.markers.push(marker);
@@ -239,6 +247,40 @@
     if (icon) {
       icon.className = state.isPanelExpanded ? 'fas fa-chevron-down' : 'fas fa-chevron-up';
     }
+  }
+
+  // ============================================
+  // About Modal Module
+  // ============================================
+  function initAboutModal() {
+    dom.aboutBtn = document.getElementById('about-btn');
+    dom.aboutModal = document.getElementById('about-modal');
+    dom.modalClose = document.getElementById('modal-close');
+
+    dom.aboutBtn?.addEventListener('click', openAboutModal);
+    dom.modalClose?.addEventListener('click', closeAboutModal);
+
+    // Close on overlay click
+    dom.aboutModal?.addEventListener('click', e => {
+      if (e.target === dom.aboutModal) closeAboutModal();
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && dom.aboutModal?.classList.contains('visible')) {
+        closeAboutModal();
+      }
+    });
+  }
+
+  function openAboutModal() {
+    dom.aboutModal?.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAboutModal() {
+    dom.aboutModal?.classList.remove('visible');
+    document.body.style.overflow = '';
   }
 
   // ============================================
@@ -381,6 +423,7 @@
     initMap();
     initPanel();
     initLocation();
+    initAboutModal();
   }
 
   // Start when DOM is ready
