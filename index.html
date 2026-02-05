@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Interaktive Karte für den Weinwandertag durch Bockenheim und Kindenheim in der Pfalz">
-  <meta name="theme-color" content="#8e0000">
+  <meta name="description" content="Interaktive Karte für den Weinwandertag WeinPerPedes durch Bockenheim und Kindenheim in der Pfalz">
+  <meta name="theme-color" content="#722F37">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -13,6 +13,11 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="wppLogo.svg">
   <link rel="apple-touch-icon" href="wppLogo.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Leaflet -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -35,7 +40,75 @@
       <h1 class="header-title">WeinPerPedes</h1>
       <p class="header-subtitle">Weinwandertag Bockenheim & Kindenheim</p>
     </div>
+    <button id="about-btn" class="header-btn" type="button" aria-label="Über das Event">
+      <i class="fas fa-info-circle" aria-hidden="true"></i>
+    </button>
   </header>
+
+  <!-- About Modal -->
+  <div id="about-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Über WeinPerPedes">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Über WeinPerPedes</h2>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Schließen">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="about-hero">
+          <img src="wppLogo.svg" alt="WeinPerPedes Logo" class="about-logo">
+          <div class="about-hero-text">
+            <p class="about-tagline">Wein. Wandern. Genuss.</p>
+            <p class="about-date"><i class="fas fa-calendar-alt"></i> Jedes Jahr am 2. Sonntag im Mai (Muttertag)</p>
+          </div>
+        </div>
+
+        <div class="about-section">
+          <h3><i class="fas fa-wine-glass-alt"></i> Das Event</h3>
+          <p>
+            WeinPerPedes ist ein Weinwandertag durch die malerischen Weinberge von
+            Bockenheim und Kindenheim in der Pfalz. Auf einer ca. <strong>9 km langen Route</strong>
+            bieten <strong>8 ortsansässige Weingüter und Vereine</strong> ihre besten Weine,
+            regionale Spezialitäten und kulinarische Köstlichkeiten an.
+          </p>
+        </div>
+
+        <div class="about-section">
+          <h3><i class="fas fa-mountain"></i> Die Strecke</h3>
+          <p>
+            Die Wanderung führt durch die reizvolle Landschaft der Bockenheimer und
+            Kindenheimer Weinberge und bietet fantastische Ausblicke über die Rheinebene
+            bis hin zum Odenwald. An jeder Station können Wanderer innehalten,
+            die Aussicht genießen und sich mit Pfälzer Weinen und Spezialitäten stärken.
+          </p>
+        </div>
+
+        <div class="about-section">
+          <h3><i class="fas fa-map-marked-alt"></i> So funktioniert's</h3>
+          <p>
+            Nutze diese interaktive Karte, um die Wanderroute und alle Stationen zu sehen.
+            Tippe auf eine Station, um Details zu Weinen und Speisen zu erhalten.
+            Aktiviere die Standortverfolgung, um deinen aktuellen Standort auf der Karte zu sehen.
+          </p>
+        </div>
+
+        <div class="about-stats">
+          <div class="about-stat">
+            <span class="about-stat-number">~9 km</span>
+            <span class="about-stat-label">Strecke</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-number">8</span>
+            <span class="about-stat-label">Stationen</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-number">Mai</span>
+            <span class="about-stat-label">Muttertag</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Main Content -->
   <main class="main" role="main">
